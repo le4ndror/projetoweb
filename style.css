@@ -124,119 +124,254 @@ button {
   flex-wrap: wrap;
 }
 
+/* ===== Área de escolha das cadeiras (estilo sala de cinema da imagem) ===== */
+
+#tela-reserva {
+  padding: 28px;
+  border: 1px solid #5c0f18;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 82% 0%, rgba(200, 30, 43, .38), transparent 34rem),
+    radial-gradient(circle at 8% 100%, rgba(122, 12, 24, .5), transparent 30rem),
+    linear-gradient(150deg, #1b0508, #0d0d10 62%);
+  box-shadow: 0 34px 70px rgba(0, 0, 0, .5);
+}
+
 .conteudo-reserva {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  gap: 26px;
 }
 
 .area-mapa {
-  width: 60%;
+  width: 62%;
+  min-width: 320px;
+  padding: 30px 22px 22px;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.045), transparent 42%),
+    linear-gradient(165deg, #2a0a10, #12060a 70%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset 0 -46px 70px rgba(0,0,0,.55);
+  perspective: 950px;
+  overflow: hidden;
 }
 
+/* Tela do cinema com brilho e feixe de luz do projetor */
 .tela-cinema {
-  width: 80%;
-  margin: 0 auto 20px auto;
-  padding: 8px;
-  background-color: #333333;
-  border-top: 4px solid orange;
+  position: relative;
+  width: 74%;
+  margin: 0 auto 58px auto;
+  padding: 16px 8px;
+  clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, #f4f6f8, #9aa3ab);
+  color: #23272b;
   text-align: center;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 10px;
+  box-shadow: 0 18px 44px rgba(255,255,255,.28);
 }
 
+.tela-cinema::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 150%;
+  height: 150px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(255,255,255,.20), transparent 82%);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+/* Arquibancada: fileiras em perspectiva, subindo para o fundo da sala */
 .mapa-assentos {
   display: flex;
   flex-direction: column;
   align-items: center;
+  transform: rotateX(16deg);
+  transform-origin: center bottom;
 }
 
 .fileira {
+  position: relative;
   display: flex;
   justify-content: center;
-  align-items: center;
-  margin-bottom: 8px;
+  align-items: flex-end;
+  margin-bottom: 13px;
+  padding: 0 18px 9px;
+  border-bottom: 3px solid rgba(200, 30, 43, .34);
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, transparent 62%, rgba(122, 12, 24, .30));
 }
+
+/* Luzinhas amarelas do corredor central, como na imagem */
+.fileira::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 34px;
+  height: 3px;
+  transform: translateX(-50%);
+  background: #ffd23f;
+  box-shadow: 0 0 12px #ffd23f, 0 0 26px rgba(255, 210, 63, .75);
+  border-radius: 99px;
+}
+
+.fileira:nth-child(1) { transform: scale(.9); }
+.fileira:nth-child(2) { transform: scale(.95); }
+.fileira:nth-child(4) { transform: scale(1.04); }
+.fileira:nth-child(5) { transform: scale(1.09); }
 
 .letra-fileira {
-  width: 25px;
+  width: 28px;
   font-weight: bold;
   text-align: center;
-  color: lightgray;
+  color: #ffb3ab;
 }
 
+/* Cadeira de cinema desenhada em CSS: encosto + assento + braços */
 .assento {
-  width: 38px;
-  height: 38px;
-  margin: 3px;
-  padding: 0;
-  border-radius: 10px 10px 3px 3px;
+  position: relative;
+  width: 52px;
+  height: 58px;
+  margin: 0 4px;
+  padding: 34px 0 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,.92);
+  font-size: 12px;
   font-weight: bold;
+  cursor: pointer;
+  transition: transform .22s ease, filter .22s ease;
 }
 
-.assento.livre {
-  border-bottom: 5px solid darkgreen;
+/* corredor no meio da sala */
+.assento:nth-of-type(4) {
+  margin-right: 42px;
 }
 
-.assento.livre,
-.cor.livre {
-  background-color: green;
-  color: white;
+.assento::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 0;
+  height: 38px;
+  border-radius: 13px 13px 7px 7px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.38), transparent 22%, rgba(255,255,255,.20) 50%, transparent 78%, rgba(0,0,0,.42)),
+    linear-gradient(180deg, #e5384a, #a81226 72%);
+  box-shadow:
+    inset 0 3px 0 rgba(255,255,255,.28),
+    inset 0 -10px 14px rgba(0,0,0,.38),
+    -7px 12px 0 -3px #5c0f18,
+    7px 12px 0 -3px #5c0f18,
+    0 12px 16px rgba(0,0,0,.45);
+}
+
+.assento::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: 7px;
+  height: 21px;
+  border-radius: 7px 7px 10px 10px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.42), transparent 24%, rgba(255,255,255,.16) 52%, transparent 78%, rgba(0,0,0,.46)),
+    linear-gradient(180deg, #c81e2b, #7a0c18);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.22), 0 10px 13px rgba(0,0,0,.5);
+  transform: perspective(120px) rotateX(24deg);
+  transform-origin: center top;
 }
 
 .assento.livre:hover {
-  background-color: darkgreen;
+  transform: translateY(-6px) scale(1.07);
+  filter: brightness(1.22) drop-shadow(0 10px 12px rgba(200,30,43,.45));
 }
 
+.assento:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* Cadeira escolhida: dourada e acesa */
 .assento.selecionado {
-  border-bottom: 5px solid darkorange;
+  color: #3a2400;
+  transform: translateY(-6px) scale(1.08);
+  filter: drop-shadow(0 0 14px rgba(255, 210, 63, .85));
 }
 
-.assento.selecionado,
-.cor.selecionado {
-  background-color: orange;
-  color: black;
+.assento.selecionado::before {
+  background:
+    linear-gradient(90deg, rgba(90,50,0,.32), transparent 22%, rgba(255,255,255,.42) 50%, transparent 78%, rgba(90,50,0,.36)),
+    linear-gradient(180deg, #ffe066, #f2ad00 74%);
+  box-shadow:
+    inset 0 3px 0 rgba(255,255,255,.55),
+    inset 0 -10px 14px rgba(120,70,0,.35),
+    -7px 12px 0 -3px #8a5a00,
+    7px 12px 0 -3px #8a5a00,
+    0 12px 16px rgba(0,0,0,.45);
 }
 
+.assento.selecionado::after {
+  background:
+    linear-gradient(90deg, rgba(90,50,0,.38), transparent 24%, rgba(255,255,255,.34) 52%, transparent 78%, rgba(90,50,0,.4)),
+    linear-gradient(180deg, #ffd23f, #d98e00);
+}
+
+/* Cadeira ocupada: apagada, sem clique */
 .assento.ocupado {
-  border-bottom: 5px solid black;
-}
-
-.assento.ocupado,
-.cor.ocupado {
-  background-color: darkred;
-  color: white;
+  color: rgba(255,255,255,.45);
+  cursor: not-allowed;
+  filter: grayscale(.92) brightness(.52);
+  opacity: .72;
 }
 
 .legenda {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   list-style: none;
   padding: 0;
-  margin-top: 20px;
+  margin: 26px 0 0;
 }
 
 .legenda li {
   display: flex;
   align-items: center;
-  margin: 0 10px;
+  margin: 0 12px;
   font-size: 14px;
+  color: #f3d9d7;
 }
 
 .cor {
   display: inline-block;
-  width: 15px;
-  height: 15px;
-  margin-right: 5px;
-  border: 1px solid gray;
-  border-radius: 5px 5px 2px 2px;
+  width: 22px;
+  height: 24px;
+  margin-right: 7px;
+  border-radius: 8px 8px 4px 4px;
+  box-shadow: inset 0 -8px 0 rgba(0,0,0,.28), 0 6px 10px rgba(0,0,0,.4);
 }
 
+.cor.livre { background: linear-gradient(180deg, #e5384a, #a81226); }
+.cor.selecionado { background: linear-gradient(180deg, #ffe066, #f2ad00); }
+.cor.ocupado { background: linear-gradient(180deg, #555b61, #26292d); }
+
 .painel-resumo {
-  width: 32%;
-  background-color: #222222;
-  padding: 20px;
-  border: 1px solid gray;
-  border-radius: 8px;
+  flex: 1;
+  min-width: 260px;
+  align-self: flex-start;
+  background: linear-gradient(165deg, #241016, #150a0e);
+  padding: 24px;
+  border: 1px solid #5c0f18;
+  border-radius: 18px;
+  box-shadow: 0 24px 48px rgba(0,0,0,.42);
 }
 
 .painel-resumo h3 {
@@ -255,11 +390,45 @@ button {
 }
 
 .campo-ingresso select {
-  padding: 8px;
-  background-color: #111111;
+  padding: 10px;
+  background-color: #0d0d10;
   color: white;
-  border: 1px solid gray;
-  border-radius: 5px;
+  border: 1px solid #7a0c18;
+  border-radius: 9px;
+}
+
+#btn-confirmar,
+#btn-limpar {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 999px;
+}
+
+#btn-confirmar {
+  background: linear-gradient(180deg, #e5384a, #a81226);
+  color: white;
+  border: 0;
+  box-shadow: 0 14px 28px rgba(200,30,43,.38);
+}
+
+#btn-confirmar:hover {
+  background: linear-gradient(180deg, #f04a5e, #c81e2b);
+}
+
+@media (max-width: 980px) {
+  .area-mapa { width: 100%; }
+  .painel-resumo { width: 100%; }
+}
+
+@media (max-width: 640px) {
+  #tela-reserva { padding: 18px 12px; }
+  .area-mapa { padding: 22px 4px 16px; min-width: 0; }
+  .assento { width: 38px; height: 46px; margin: 0 2px; padding-top: 27px; font-size: 11px; }
+  .assento::before { height: 30px; left: 3px; right: 3px; }
+  .assento:nth-of-type(4) { margin-right: 24px; }
+  .letra-fileira { width: 20px; }
+  .tela-cinema { margin-bottom: 42px; letter-spacing: 6px; }
 }
 
 .mensagem {

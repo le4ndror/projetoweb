@@ -1,0 +1,293 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #111111;
+  color: white;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.oculta {
+  display: none !important;
+}
+
+.cabecalho {
+  background-color: #222222;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid orange;
+}
+
+.cabecalho h1 {
+  color: orange;
+  margin: 0;
+  font-size: 26px;
+}
+
+.principal {
+  width: 90%;
+  margin: 20px auto;
+  flex: 1;
+}
+
+.lista-filmes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card-filme {
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  margin: 10px;
+  background-color: #222222;
+  border: 1px solid gray;
+  border-radius: 8px;
+}
+
+.poster-filme {
+  width: 100%;
+  height: 360px;
+}
+
+.info-filme {
+  padding: 15px;
+}
+
+.info-filme h3 {
+  margin-top: 0;
+}
+
+.info-filme p {
+  color: lightgray;
+  font-size: 14px;
+}
+
+button {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 10px 15px;
+  border-radius: 5px;
+  border: 1px solid gray;
+}
+
+.btn-ver-salas,
+#btn-confirmar {
+  background-color: orange;
+  color: black;
+}
+
+.btn-ver-salas:hover,
+#btn-confirmar:hover {
+  background-color: gold;
+}
+
+.btn-sala,
+#btn-limpar {
+  background-color: #333333;
+  color: white;
+  margin-right: 8px;
+}
+
+.btn-sala:hover,
+#btn-limpar:hover {
+  background-color: gray;
+}
+
+#btn-voltar-catalogo,
+#btn-voltar-salas {
+  background-color: #222222;
+  color: white;
+}
+
+#btn-voltar-catalogo:hover,
+#btn-voltar-salas:hover {
+  background-color: #333333;
+}
+
+.navegacao-topo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.navegacao-topo p {
+  margin-left: 15px;
+  color: lightgray;
+}
+
+.lista-salas {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.conteudo-reserva {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.area-mapa {
+  width: 60%;
+}
+
+.tela-cinema {
+  width: 80%;
+  margin: 0 auto 20px auto;
+  padding: 8px;
+  background-color: #333333;
+  border-top: 4px solid orange;
+  text-align: center;
+  font-size: 14px;
+}
+
+.mapa-assentos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fileira {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.letra-fileira {
+  width: 25px;
+  font-weight: bold;
+  text-align: center;
+  color: lightgray;
+}
+
+.assento {
+  width: 38px;
+  height: 38px;
+  margin: 3px;
+  padding: 0;
+  border-radius: 10px 10px 3px 3px;
+  font-weight: bold;
+}
+
+.assento.livre {
+  border-bottom: 5px solid darkgreen;
+}
+
+.assento.livre,
+.cor.livre {
+  background-color: green;
+  color: white;
+}
+
+.assento.livre:hover {
+  background-color: darkgreen;
+}
+
+.assento.selecionado {
+  border-bottom: 5px solid darkorange;
+}
+
+.assento.selecionado,
+.cor.selecionado {
+  background-color: orange;
+  color: black;
+}
+
+.assento.ocupado {
+  border-bottom: 5px solid black;
+}
+
+.assento.ocupado,
+.cor.ocupado {
+  background-color: darkred;
+  color: white;
+}
+
+.legenda {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.legenda li {
+  display: flex;
+  align-items: center;
+  margin: 0 10px;
+  font-size: 14px;
+}
+
+.cor {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  border: 1px solid gray;
+  border-radius: 5px 5px 2px 2px;
+}
+
+.painel-resumo {
+  width: 32%;
+  background-color: #222222;
+  padding: 20px;
+  border: 1px solid gray;
+  border-radius: 8px;
+}
+
+.painel-resumo h3 {
+  margin-top: 0;
+}
+
+.campo-ingresso {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.campo-ingresso label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.campo-ingresso select {
+  padding: 8px;
+  background-color: #111111;
+  color: white;
+  border: 1px solid gray;
+  border-radius: 5px;
+}
+
+.mensagem {
+  padding: 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.mensagem.sucesso {
+  background-color: darkgreen;
+  color: white;
+  border: 1px solid green;
+}
+
+.mensagem.erro {
+  background-color: darkred;
+  color: white;
+  border: 1px solid red;
+}
+
+.rodape {
+  background-color: #222222;
+  color: lightgray;
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+  border-top: 1px solid gray;
+  font-size: 13px;
+}

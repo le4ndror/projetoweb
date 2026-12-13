@@ -240,3 +240,14 @@ botaoConfirmar.addEventListener("click", confirmarReserva);
 
 mostrarTela("tela-catalogo");
 atualizarResumo();
+const botaoReservarImagem = document.getElementById("mt-reservar");
+if (botaoReservarImagem) {
+  botaoReservarImagem.addEventListener("click", function () {
+    if (assentosSelecionados.length === 0) {
+      exibirMensagem("Aperte em uma cadeira vermelha para escolher seu lugar.", "erro");
+      anunciar("Aperte em uma cadeira vermelha para escolher seu lugar.");
+    } else {
+      confirmarReserva();
+    }
+  });
+}
